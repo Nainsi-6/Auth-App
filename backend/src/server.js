@@ -23,12 +23,14 @@ app.use(express.json());
 app.use(cookieParser());
 
 // Routes
-app.use('/api/auth', authRoutes);
+
 
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'Backend is running' });
 });
+
+app.use('/api/auth', authRoutes);
 
 // Error handling middleware
 app.use((err, req, res, next) => {
